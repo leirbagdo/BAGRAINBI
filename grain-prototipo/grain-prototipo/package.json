@@ -1,0 +1,1 @@
+{"name":"grain-prototipo","version":"0.1.0","private":true,"description":"Galeria pessoal e trilha sonora","scripts":{"start":"node server.js","test":"node --test"},"engines":{"node":">=20"}}
