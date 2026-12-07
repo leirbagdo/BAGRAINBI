@@ -1,0 +1,2 @@
+const {handler,user,body,sb,fail,posts}=require('../../lib/cloud');
+module.exports=handler(['PATCH'],async req=>{const ctx=await user(req),{ids}=body(req);if(!Array.isArray(ids)||ids.length>24||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)))throw fail(400,'Ordem inválida.');await sb('/rest/v1/rpc/reorder_grain_posts',{token:ctx.token,method:'POST',data:{ids}});return posts(ctx);});
