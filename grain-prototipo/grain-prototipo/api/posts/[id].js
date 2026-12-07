@@ -1,0 +1,1 @@
+module.exports=(req,res)=>res.status(503).json({error:'Alteração indisponível nesta demonstração.'});

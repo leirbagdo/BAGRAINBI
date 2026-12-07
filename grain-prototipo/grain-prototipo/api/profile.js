@@ -1,0 +1,1 @@
+module.exports=(req,res)=>res.status(503).json({error:'Edição indisponível nesta demonstração. A autenticação e a persistência precisam ser configuradas.'});
