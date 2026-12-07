@@ -1,5 +1,1 @@
-module.exports = function handler(req,res) {
-  res.setHeader('Cache-Control','no-store');
-  if(req.method !== 'GET') {res.setHeader('Allow','GET');return res.status(405).json({error:'Método não permitido'});}
-  return res.status(200).json({status:'ok',mode:'demo-read-only',persistence:false});
-};
+const {handler}=require('../lib/cloud');module.exports=handler(['GET'],()=>({status:'ok',mode:'private-preview',configured:!!(process.env.SUPABASE_URL&&process.env.SUPABASE_PUBLISHABLE_KEY)}));

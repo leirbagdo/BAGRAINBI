@@ -1,1 +1,1 @@
-module.exports=(req,res)=>res.status(503).json({error:'Edição indisponível nesta demonstração. A autenticação e a persistência precisam ser configuradas.'});
+const {handler,user,body,saveProfile}=require('../lib/cloud');module.exports=handler(['PUT'],async req=>saveProfile(await user(req),body(req)));

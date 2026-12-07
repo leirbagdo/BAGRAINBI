@@ -1,1 +1,1 @@
-module.exports=(req,res)=>res.status(503).json({error:'Publicação indisponível nesta demonstração.'});
+const {handler,user,body,posts,createPost}=require('../../lib/cloud');module.exports=handler(['GET','POST'],async(req,res)=>{const ctx=await user(req);if(req.method==='GET')return posts(ctx);const p=await createPost(ctx,body(req));res.status(201).json(p);});
