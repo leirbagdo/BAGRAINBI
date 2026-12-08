@@ -7,7 +7,7 @@ const routes=[
 ];
 const security=JSON.parse(fs.readFileSync(path.join(__dirname,'vercel.json'),'utf8')).headers[0].headers;
 function createServer(){return http.createServer(async(req,res)=>{
- for(const {key,value} of security)res.setHeader(key,value);
+ const headers=req.url?.split('?')[0]==='/player.html'?JSON.parse(fs.readFileSync(path.join(__dirname,'vercel.json'),'utf8')).headers[1].headers:security;for(const {key,value} of headers)res.setHeader(key,value);
  res.status=n=>{res.statusCode=n;return res;};res.json=v=>{res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(v));return res;};
  try{
   if(!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host||''))return res.status(403).json({error:'Acesso local apenas.'});
@@ -18,7 +18,7 @@ function createServer(){return http.createServer(async(req,res)=>{
   }
   if(!['GET','HEAD'].includes(req.method))return res.status(405).json({error:'Método não permitido.'});
   const rel=p==='/'||p==='/auth/callback'||p==='/auth/callback/'||/^\/u\/[-a-z0-9_.]+$/.test(p)?'index.html':p.slice(1);
-  if(!/^(index\.html|style\.css|app\.js|assets\/[a-z0-9-]+\.jpg)$/.test(rel))return res.status(404).json({error:'Página não encontrada.'});
+  if(!/^(index\.html|style\.css|app\.js|player\.(html|css|js)|assets\/[a-z0-9-]+\.jpg)$/.test(rel))return res.status(404).json({error:'Página não encontrada.'});
   const f=path.join(__dirname,'public',rel);if(!fs.existsSync(f))return res.status(404).json({error:'Arquivo inexistente.'});
   res.setHeader('Content-Type',{'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg'}[path.extname(f)]);
   if(req.method==='HEAD')return res.end();fs.createReadStream(f).pipe(res);

@@ -3,7 +3,7 @@
   "outputDirectory": "public",
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!player\\.html$).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -19,7 +19,24 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://pikgiocjmfqqrlgrtqox.supabase.co; frame-src https://open.spotify.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://pikgiocjmfqqrlgrtqox.supabase.co; frame-src 'self' https://open.spotify.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/player.html",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self' https://open.spotify.com; style-src 'self'; frame-src https://open.spotify.com; connect-src https://open.spotify.com; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"
         }
       ]
     }
