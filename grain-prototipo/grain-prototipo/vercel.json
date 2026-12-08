@@ -28,6 +28,10 @@
     {
       "source": "/auth/callback",
       "destination": "/index.html"
+    },
+    {
+      "source": "/u/:username",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false

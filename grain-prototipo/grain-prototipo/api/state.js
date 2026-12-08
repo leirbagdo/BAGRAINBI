@@ -1,1 +1,1 @@
-const {handler,user,profile,posts}=require('../lib/cloud');module.exports=handler(['GET'],async req=>{const ctx=await user(req);const [p,list]=await Promise.all([profile(ctx),posts(ctx)]);return {profile:p,posts:list,private:true};});
+const {handler,user,profile,posts}=require('../lib/cloud');module.exports=handler(['GET'],async req=>{const ctx=await user(req);const p=await profile(ctx);return {profile:p,posts:await posts(ctx),private:true,isOwner:true,accessCode:ctx.id};});
