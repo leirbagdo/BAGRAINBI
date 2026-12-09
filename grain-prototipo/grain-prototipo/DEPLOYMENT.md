@@ -9,3 +9,6 @@ Apply 202612080001_private_sharing_and_design.sql. Use the access-code exchange 
 
 ## Simplified signup
 Only email and password are required. A unique default username is assigned when the first authenticated state is loaded; edit it in Estúdio. In Supabase Authentication > Sign In / Providers > Email, turn off Confirm email if the owner wants immediate signup. This is a provider setting, not a database migration. Existing unconfirmed users may still need individual review. Do not fabricate session tokens or automatically mark arbitrary addresses verified in SQL.
+
+## 3.0 session and guest browsing
+Refresh token in host-only HttpOnly SameSite=Strict Secure cookie scoped to /api/auth. Optional remember checkbox retains cookie for 30 days, subject to Supabase session validity. Access token in memory. Old tab sessions migrate on successful refresh. /buscar shows only existing illustrative assets to guests. No verified adult public-portfolio workflow; no private account or storage made public. Real browser login and Spotify tests still required.

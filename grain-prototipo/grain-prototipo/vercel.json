@@ -49,6 +49,10 @@
     {
       "source": "/u/:username",
       "destination": "/index.html"
+    },
+    {
+      "source": "/buscar",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false
