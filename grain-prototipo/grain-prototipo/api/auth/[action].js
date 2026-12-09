@@ -9,7 +9,6 @@ module.exports=handler(['POST'],async req=>{
  if(typeof p.email!=='string'||p.email.length>254||!p.email.includes('@'))throw fail(400,'E-mail inválido.');
  if(action==='recover'){await sb('/auth/v1/recover?redirect_to='+encodeURIComponent(callback),{method:'POST',data:{email:p.email}});return {ok:true};}
  if(typeof p.password!=='string'||p.password.length<8||p.password.length>128)throw fail(400,'Senha de 8 a 128 caracteres.');
- const username=typeof p.username==='string'?p.username.trim().toLowerCase():'';if(action==='signup'&&!/^[-a-z0-9_.]{2,24}$/.test(username))throw fail(400,'Escolha um nome de usuário de 2 a 24 caracteres.');
- const v=await sb(action==='login'?'/auth/v1/token?grant_type=password':'/auth/v1/signup?redirect_to='+encodeURIComponent(callback),{method:'POST',data:{email:p.email,password:p.password,...(action==='signup'?{data:{grain_username:username}}:{})}});
+ const v=await sb(action==='login'?'/auth/v1/token?grant_type=password':'/auth/v1/signup?redirect_to='+encodeURIComponent(callback),{method:'POST',data:{email:p.email,password:p.password}});
  return {access_token:v?.access_token||null,refresh_token:v?.refresh_token||null,expires_at:v?.expires_at||null,confirmationRequired:!v?.access_token};
 });

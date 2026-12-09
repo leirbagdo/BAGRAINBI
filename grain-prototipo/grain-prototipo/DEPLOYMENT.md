@@ -6,3 +6,6 @@ Set Supabase Authentication > URL Configuration > Site URL to https://bagrainbi.
 
 ## 2.0 private sharing preview
 Apply 202612080001_private_sharing_and_design.sql. Use the access-code exchange only with known people; no public directory. Revocation blocks new reads; signed URLs expire within 5 minutes. Profile image crop uses canvas. The Spotify isolated player highlights real playback events when the provider supports them; ordinary embed fallback may lack events. Auth confirmation is managed in the Supabase dashboard. Albums, bulk uploads, global uninterrupted miniplayer, durable storage quota and full browser tests are not completed.
+
+## Simplified signup
+Only email and password are required. A unique default username is assigned when the first authenticated state is loaded; edit it in Estúdio. In Supabase Authentication > Sign In / Providers > Email, turn off Confirm email if the owner wants immediate signup. This is a provider setting, not a database migration. Existing unconfirmed users may still need individual review. Do not fabricate session tokens or automatically mark arbitrary addresses verified in SQL.
