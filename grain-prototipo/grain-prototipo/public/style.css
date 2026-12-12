@@ -270,3 +270,13 @@ body.dark-interface:has(#searchPage:not([hidden])) .profile,body.dark-interface:
  #privateShell .profile-fab:not([hidden]){right:26px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:360px){#privateShell.shell{padding-left:14px;padding-right:14px}#privateShell .gallery[data-style=grid]{gap:12px}}
+
+/* 3.4 compact soundtrack and separate editorial portfolios */
+#privateShell .compact-soundtrack{display:block;margin:14px 0 0;padding:0;border:0;background:none;box-shadow:none}
+.soundtrack-toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;color:inherit;border:0;font-size:13px;font-weight:400;min-height:44px;padding:4px 0;opacity:.82}.soundtrack-toggle svg{flex:none}
+.compact-soundtrack.is-playing .soundtrack-toggle{color:var(--accent);opacity:1;font-weight:600}
+#soundtrackPanel{max-width:560px;padding:4px 0 10px}#soundtrackPanel .player iframe{max-width:100%}.soundtrack-links{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:12px}.soundtrack-links .plain,.soundtrack-links a{min-height:44px;display:inline-flex;align-items:center}
+.discover-modes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.discover-modes button{padding:10px 14px;min-height:44px;border:1px solid currentColor;border-radius:99px;background:transparent;color:inherit;font-size:13px}.discover-modes button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.person-result{text-decoration:none}.portfolio-identity{display:flex;align-items:center;gap:16px;margin-top:32px}.portfolio-identity img{width:62px;height:62px;object-fit:cover;border-radius:50%;flex:none}.portfolio-identity h1{font-size:24px;margin:5px 0}.portfolio-identity small{font-size:10px;letter-spacing:.04em}.public-portfolio h2{font-size:16px;margin:26px 0}.public-portfolio .editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile:has(#publicPortfolio:not([hidden])),.profile:has(#profileGate:not([hidden])){background:#fff;color:#111;background-image:none}
+@media(max-width:800px){#privateShell .compact-soundtrack{margin-top:8px}#privateShell .compact-soundtrack:not([hidden])+.collection{margin-top:14px}#privateShell .collection-head{margin-bottom:24px}}

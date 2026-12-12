@@ -61,6 +61,10 @@
     {
       "source": "/feed",
       "destination": "/index.html"
+    },
+    {
+      "source": "/portfolio/:slug",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false
