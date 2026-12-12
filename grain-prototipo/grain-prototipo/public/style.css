@@ -280,3 +280,6 @@ body.dark-interface:has(#searchPage:not([hidden])) .profile,body.dark-interface:
 .person-result{text-decoration:none}.portfolio-identity{display:flex;align-items:center;gap:16px;margin-top:32px}.portfolio-identity img{width:62px;height:62px;object-fit:cover;border-radius:50%;flex:none}.portfolio-identity h1{font-size:24px;margin:5px 0}.portfolio-identity small{font-size:10px;letter-spacing:.04em}.public-portfolio h2{font-size:16px;margin:26px 0}.public-portfolio .editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .profile:has(#publicPortfolio:not([hidden])),.profile:has(#profileGate:not([hidden])){background:#fff;color:#111;background-image:none}
 @media(max-width:800px){#privateShell .compact-soundtrack{margin-top:8px}#privateShell .compact-soundtrack:not([hidden])+.collection{margin-top:14px}#privateShell .collection-head{margin-bottom:24px}}
+
+/* 3.5: explicit visibility status; avoid layout shifts while images decode. */
+.visibility-info{padding:14px 0;border-bottom:1px solid #ddd;margin-bottom:12px}.visibility-info p{font-size:13px;line-height:1.5;margin:6px 0;color:#666}.photo img:not([src]),.studio-photo img:not([src]){background:#f2f2f2;color:#666;min-height:90px}.photo:disabled,.studio-photo:disabled{cursor:default;opacity:.85}
