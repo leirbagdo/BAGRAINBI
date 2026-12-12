@@ -237,3 +237,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:360px){.shell{padding-left:14px;padding-right:14px}.studio-page{padding-left:15px;padding-right:15px}.studio-tabs{gap:8px}.studio-tabs button{padding:9px 12px;font-size:13px}.profile-tabs{gap:20px}}
 @media(min-width:801px){body.member .top{border-right:1px solid #ededed}.shell{max-width:1000px}.intro h1{font-size:clamp(27px,4vw,48px);letter-spacing:-.035em}.intro{padding:30px 0 22px}.identity{gap:20px}.avatar{width:78px;height:78px}.collection{margin-top:28px}.top nav button{font-weight:500}.gallery[data-style=grid] .photo img{aspect-ratio:3/4}}
 body.dark-interface:has(#searchPage:not([hidden])) .profile,body.dark-interface:has(#welcome:not([hidden])) .profile{background:#242424;color:#eee}
+
+/* 3.3 — uninterrupted photo gallery; soundtrack controls confined to options. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.profile-tabs{display:flex;align-items:center;gap:28px}.profile-tabs button{display:inline-flex;align-items:center;gap:6px}
+.playing-mark{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+#musicSettings{margin-top:18px;border-top:1px solid #e5e5e5;padding-top:12px}#musicSettings summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:14px;font-weight:600}
+#musicSection{margin:0 0 24px}
+#privateShell .collection-head{position:relative}
+#privateShell footer{display:none}
+@media(max-width:800px){
+ body.member[data-view=profile] .top{min-height:64px}
+ #privateShell.shell{padding:34px 16px 94px;max-width:620px}
+ #privateShell .intro{display:block;padding:0;border:0}
+ #privateShell .identity{grid-template-columns:56px minmax(0,1fr);gap:0 16px;align-items:center;width:100%}
+ #privateShell .identity .avatar,#privateShell .identity .avatar-button{width:56px;height:56px}
+ #privateShell .identity h1{font-size:16px;font-weight:500;line-height:1.35;letter-spacing:0}
+ #privateShell .handle{font-size:12px;margin-top:2px}
+ #privateShell .profile-actions{gap:6px;font-size:13px}
+ #privateShell .profile-actions button{padding:2px 0;min-height:34px;font-weight:400}
+ #privateShell .identity #bio{margin:35px 0 0;min-height:0;font-size:13px;line-height:1.55;opacity:.65}
+ #privateShell .identity #bio:empty{margin-top:22px}
+ #privateShell .collection{margin-top:36px}
+ #privateShell .collection-head{margin-bottom:36px;gap:0;align-items:flex-start}
+ #privateShell .profile-tabs{gap:28px}
+ #privateShell .profile-tabs button{font-size:15px;min-height:44px;padding:0;font-weight:500}
+ #privateShell .profile-tabs button[aria-pressed=true]{font-weight:600}
+ #privateShell .gallery[data-style=grid]{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ #privateShell .gallery[data-style=grid] .photo img{aspect-ratio:3/4;object-fit:cover}
+ #privateShell .photo-meta{display:none}
+ #privateShell .gallery[data-style=polaroid] .photo-meta{display:flex}
+ #privateShell .profile-fab:not([hidden]){right:26px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){#privateShell.shell{padding-left:14px;padding-right:14px}#privateShell .gallery[data-style=grid]{gap:12px}}
