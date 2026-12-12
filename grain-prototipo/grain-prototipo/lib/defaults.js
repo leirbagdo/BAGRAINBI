@@ -1,2 +1,2 @@
 'use strict';
-module.exports={defaults:{...{ name:'fragmentos.', username:'fragmentos', bio:'colecionando pequenos instantes.\nentre imagens, ruídos e memórias.', background:'#eae8df', foreground:'#292c26', accent:'#59664c', columns:3, font:'editorial', spotify:'' },spacing:12}};
+module.exports={defaults:{...{ name:'fragmentos.', username:'fragmentos', bio:'colecionando pequenos instantes.\nentre imagens, ruídos e memórias.', background:'#FFFFFF', foreground:'#111111', accent:'#555555', columns:2, font:'modern', spotify:'' },spacing:16}};
