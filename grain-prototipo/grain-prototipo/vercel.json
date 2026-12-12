@@ -53,6 +53,10 @@
     {
       "source": "/buscar",
       "destination": "/index.html"
+    },
+    {
+      "source": "/estudio",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false
