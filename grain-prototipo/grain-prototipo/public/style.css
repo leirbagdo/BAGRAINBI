@@ -147,3 +147,6 @@ body.studio-view .profile{background:#fff;color:#161616}
  .studio-page{padding:12px 18px 120px;min-height:calc(100dvh - 120px)}.studio-head{margin:0 -18px;padding:0 18px 10px}.studio-tabs{gap:8px;margin:16px 0}.studio-tabs button{padding:8px 13px;font-size:13px}.studio-grid{gap:12px 9px}.studio-fab{right:18px;bottom:calc(var(--mobile-nav-h,68px) + env(safe-area-inset-bottom,0px) + 15px)}.studio-fab #studioAdd{width:58px;height:58px}.studio-notice{font-size:12px}
 }
 body.dark-interface.member .top,body.dark-interface.member .mobile-nav{background:#242424;color:#eee;border-color:#424242}body.dark-interface .mobile-nav button[aria-current=page]{color:#fff;background:transparent}
+
+/* Profile media remains editable even before a cover is uploaded. */
+@media(max-width:800px){.intro-side{flex-direction:row;flex-wrap:wrap;gap:16px}.intro-side .outline{min-height:44px}.intro h1{font-family:var(--display,Arial,sans-serif)}.profile-cover:not(.has-cover){display:none}.studio-page{padding-bottom:150px}}

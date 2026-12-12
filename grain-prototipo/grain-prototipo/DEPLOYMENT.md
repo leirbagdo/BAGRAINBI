@@ -12,3 +12,6 @@ Only email and password are required. A unique default username is assigned when
 
 ## 3.0 session and guest browsing
 Refresh token in host-only HttpOnly SameSite=Strict Secure cookie scoped to /api/auth. Optional remember checkbox retains cookie for 30 days, subject to Supabase session validity. Access token in memory. Old tab sessions migrate on successful refresh. /buscar shows only existing illustrative assets to guests. No verified adult public-portfolio workflow; no private account or storage made public. Real browser login and Spotify tests still required.
+
+## 3.1 Mobile creation studio
+/estudio is owner-only, with camera and multiple photo imports, in-memory drafts (lost on reload), captions and individual publishing to the existing private API. /feed shows only the pre-existing editorial sample assets. Video, montage and persistent drafts are not supported by the current backend. No personal photographs, names or accounts from design reference screenshots were copied. Existing access policies and data are unchanged.

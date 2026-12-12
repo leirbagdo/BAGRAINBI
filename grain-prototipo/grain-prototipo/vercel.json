@@ -57,6 +57,10 @@
     {
       "source": "/estudio",
       "destination": "/index.html"
+    },
+    {
+      "source": "/feed",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false
